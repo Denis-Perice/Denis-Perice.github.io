@@ -140,8 +140,19 @@
         save.addEventListener("click", download);
         if (document.fullscreenEnabled) {
             full.hidden = false;
-            full.addEventListener("click", () => document.fullscreenElement
-                ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+            full.addEventListener("click", async () => {
+                try {
+                    if (document.fullscreenElement) await document.exitFullscreen();
+                    else await document.documentElement.requestFullscreen();
+                } catch {
+                    const message = "Full screen is unavailable in this browser.";
+                    status.textContent = message;
+                    status.hidden = false;
+                    setTimeout(() => {
+                        if (status.textContent === message) status.hidden = true;
+                    }, 3000);
+                }
+            });
             document.addEventListener("fullscreenchange", () => {
                 full.querySelector("span").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
             });

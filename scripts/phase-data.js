@@ -9,7 +9,6 @@ const phaseData = (() => {
     const samples = grid.source.length;
     const stride = amplitudes + 2 * samples;
     const cache = new Map();
-    const pending = new Map();
 
     async function inflate(encoded) {
         const binary = atob(encoded);
@@ -29,35 +28,30 @@ const phaseData = (() => {
         return { width, values, planes: new Uint8Array(buffer, values.byteLength) };
     }
 
-    function loadTile(id) {
-        if (cache.has(id)) {
-            const tile = cache.get(id);
+    // The selection controller loads one point at a time. Keep recent tiles
+    // in access order so moving back across a boundary doesn't reload them.
+    async function loadTile(id) {
+        let tile = cache.get(id);
+        if (tile) {
             cache.delete(id);
-            cache.set(id, tile);
-            return tile;
+        } else {
+            const script = document.createElement("script");
+            script.src = new URL(`tiles/${id}.js?v=${grid.version}`, dataURL);
+            try {
+                await new Promise((resolve, reject) => {
+                    script.onload = resolve;
+                    script.onerror = () => reject(new Error("Cannot load grid tile " + id));
+                    document.head.append(script);
+                });
+                if (!script.payload) throw new Error("Grid and tile versions do not match");
+                tile = await unpack(id, script.payload);
+            } finally {
+                script.remove();
+            }
         }
-        if (pending.has(id)) return pending.get(id);
-
-        const script = document.createElement("script");
-        script.src = new URL(`tiles/${id}.js?v=${grid.version}`, dataURL);
-        const task = new Promise((resolve, reject) => {
-            script.onload = () => {
-                if (script.payload) resolve(unpack(id, script.payload));
-                else reject(new Error("Grid and tile versions do not match"));
-            };
-            script.onerror = () => reject(new Error("Cannot load grid tile " + id));
-            document.head.append(script);
-        }).then(tile => {
-            cache.set(id, tile);
-            // Bound memory even when a visitor traverses the entire map.
-            if (cache.size > 8) cache.delete(cache.keys().next().value);
-            return tile;
-        }).finally(() => {
-            pending.delete(id);
-            script.remove();
-        });
-        pending.set(id, task);
-        return task;
+        cache.set(id, tile);
+        if (cache.size > 8) cache.delete(cache.keys().next().value);
+        return tile;
     }
 
     // Invert the exporter's byte shuffle, zigzag and differences on the IEEE-754
