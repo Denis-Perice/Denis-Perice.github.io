@@ -119,6 +119,12 @@ canvas {
 	min-height: 1.4em;
 	font-size: clamp(16px, 1.15vw, 22px);
 	font-variant-numeric: tabular-nums;
+	white-space: pre-wrap;
+}
+
+#selection img {
+	height: 0.76em;
+	vertical-align: -0.08em;
 }
 
 #status, noscript {

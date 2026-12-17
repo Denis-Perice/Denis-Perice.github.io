@@ -25,7 +25,7 @@
 
     function show(cell) {
         const { number } = phasePlots;
-        selection.textContent = `J = ${number(cell.J, 6)}  ·  μ = ${number(cell.mu, 6)}  ·  ${cell.phase}`;
+        selection.replaceChildren(...phasePlots.readout(cell));
         map.setAttribute("aria-description", `Density ${number(cell.rho)}, order parameter ${number(cell.alpha)}, condensate fraction ${number(cell.fraction)}, energy ${number(cell.energy, 6)}`);
         phasePlots.draw(cell);
         save.disabled = false;
@@ -113,10 +113,8 @@
             ctx.drawImage(canvas, box.x-rect.x, box.y-rect.y, box.width, box.height);
         }
         const box = selection.getBoundingClientRect();
-        ctx.fillStyle = "#e1f0f5";
-        ctx.font = getComputedStyle(selection).font;
-        ctx.textAlign = "center";
-        ctx.fillText(selection.textContent, box.x-rect.x+box.width/2, box.bottom-rect.y-4, box.width);
+        phasePlots.label(ctx, phasePlots.readout(active), box.x-rect.x+box.width/2,
+            box.y-rect.y+box.height/2, parseFloat(getComputedStyle(selection).fontSize), "center", box.width);
         output.toBlob(blob => {
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
@@ -127,7 +125,8 @@
     }
 
     async function start() {
-        phasePlots.setMap(await phaseData.map());
+        const [indices] = await Promise.all([phaseData.map(), phasePlots.ready]);
+        phasePlots.setMap(indices);
         document.getElementById("hint").title =
             `p = ${phaseGrid.precision} · ${phaseGrid.x.length} × ${phaseGrid.mu.length} grid · ${phaseGrid.source.length} curve samples`;
         resize();
