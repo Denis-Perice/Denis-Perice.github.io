@@ -4,8 +4,7 @@ Thumbs.db
 Desktop.ini
 
 # Local editor files (keep the shared launch configuration)
-.vscode/*
-!/.vscode/launch.json
+.vscode/
 .idea/
 *.swp
 *~
