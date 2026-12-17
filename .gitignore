@@ -1,0 +1,21 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor files (keep the shared launch configuration)
+.vscode/*
+!/.vscode/launch.json
+.idea/
+*.swp
+*~
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+
+# Local GitHub Pages builds
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata

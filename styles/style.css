@@ -1,0 +1,185 @@
+@import "dark_theme.css";
+@import url("https://fonts.googleapis.com/css?family=Roboto&display=swap");
+
+html:has(main) {
+	overflow-y: scroll;
+}
+
+body {
+	margin: 0;
+	background: var(--blackish);
+	color: var(--whitish);
+	font: 18px/1.5 Roboto, Arial, sans-serif;
+}
+
+body::-webkit-scrollbar {
+	background: var(--darker-gray);
+}
+
+body::-webkit-scrollbar-thumb {
+	background: var(--gray);
+}
+
+body::-webkit-scrollbar-thumb:hover {
+	background: var(--lightish-gray);
+}
+
+h3 {
+	font-weight: normal;
+	font-size: xx-large;
+	margin-bottom: 16px;
+}
+
+p {
+	margin-top: 0;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+main a:visited {
+	color: var(--accent-shade);
+}
+
+main a:hover {
+	color: var(--accent-tint);
+	text-decoration: underline 3px;
+}
+
+img {
+	max-width: 100%;
+}
+
+/* Navigation */
+#header {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: baseline;
+	column-gap: 1em;
+	padding: 10px 0 5px;
+	background: var(--darker-gray);
+}
+
+#header a {
+	padding: 1px 6px;
+	border-bottom: 6px solid transparent;
+	font-size: 1.5em;
+	line-height: 1.15;
+	color: var(--light-gray);
+}
+
+#header a:first-child {
+	font-size: 2em;
+}
+
+#header a:hover:not([aria-current]) {
+	border-color: var(--gray);
+}
+
+#header a[aria-current] {
+	color: var(--whitish);
+}
+
+#header a:first-child[aria-current] {
+	color: var(--accent);
+}
+
+/* Pages */
+main {
+	display: flex;
+	flex-direction: column;
+	width: clamp(60%, 46rem, 94%);
+	margin: 3% auto;
+	overflow-wrap: anywhere;
+}
+
+#tab_teaching {
+	width: 80%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	main {
+		animation: fade-in 0.8s;
+	}
+
+	@keyframes fade-in {
+		from { opacity: 0; }
+	}
+}
+
+/* Presentation */
+#tab_me {
+	display: grid;
+	grid-template-columns: minmax(288px, 30%) 1fr;
+	column-gap: 2em;
+}
+
+#tab_me h3:first-child,
+aside ul {
+	margin-top: 0;
+}
+
+aside p {
+	line-height: 1.3;
+}
+
+aside small {
+	color: var(--lighter-gray);
+}
+
+aside > img {
+	display: block;
+	max-width: calc(100% - 40px);
+	padding: 20px 20px 0;
+	background: var(--darker-gray);
+	border-radius: 5px;
+}
+
+aside ul {
+	list-style: none;
+	padding: 0;
+}
+
+aside li {
+	margin-bottom: 10px;
+}
+
+aside li img {
+	vertical-align: middle;
+	margin-right: 5px;
+}
+
+@media (max-width: 768px) {
+	#tab_me {
+		grid-template-columns: 1fr;
+	}
+
+	#tab_teaching {
+		width: 94%;
+	}
+
+	#header {
+		font-size: 0.8em;
+		column-gap: 0.4em;
+	}
+}
+
+/* A direct file preview displays the section in a separate document. */
+body:has(> iframe) {
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+}
+
+body > iframe {
+	border: 0;
+	width: 100%;
+	flex: 1;
+	min-height: 0;
+}

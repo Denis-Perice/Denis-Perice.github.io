@@ -1,10 +1,9 @@
-body {
+:root {
 	--whitish: #D6D6D6;
 	--lighter-gray: #B0B0BD;
 	--light-gray: #808089;
 	--lightish-gray: #45454D;
 	--gray: #35353A;
-	--dark-gray: #26262D;
 	--darker-gray: #212126;
 	--blackish: #1c1c21;
 	--accent: #e8d897;
