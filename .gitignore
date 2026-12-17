@@ -19,3 +19,7 @@ __pycache__/
 /_site/
 /.jekyll-cache/
 /.jekyll-metadata
+
+# Keep raw simulation archives and manifests local. Track grid.js and tiles/.
+/doc_publications/Gutzwiller_functional_phase_diagram_explorer/**/*.npz
+/doc_publications/Gutzwiller_functional_phase_diagram_explorer/**/*.json

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mean-field ground-state explorer | Denis Périce</title>
+	<link rel="icon" href="styles/favicon.ico">
+	<link rel="stylesheet" href="styles/phase-diagram.css">
+	<script id="grid-data" defer src="doc_publications/Gutzwiller_functional_phase_diagram_explorer/grid.js"></script>
+	<script defer src="scripts/phase-data.js"></script>
+	<script defer src="scripts/phase-plots.js"></script>
+	<script defer src="scripts/phase-diagram.js"></script>
+</head>
+<body>
+	<header>
+		<h1>Mean-field ground-state explorer</h1>
+		<div class="tools">
+			<button id="reset" type="button" title="Return to the central grid point (Home)">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+				Reset
+			</button>
+			<button id="save" type="button" title="Download the current plots as a PNG" disabled>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+				Save figure
+			</button>
+			<button id="full" type="button" hidden>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+				<span>Full screen</span>
+			</button>
+		</div>
+	</header>
+	<main aria-label="Gutzwiller phase diagram">
+		<section class="map">
+			<canvas id="phase" tabindex="0" aria-label="Condensate fraction by hopping J and chemical potential μ" aria-describedby="hint selection"></canvas>
+			<p id="hint">Hover or drag on the map, or use the arrow keys.</p>
+			<output id="selection" aria-live="off"></output>
+		</section>
+		<canvas id="state" aria-label="Nonnegative amplitudes and references"></canvas>
+		<canvas id="response" aria-label="Source response and fixed point"></canvas>
+		<canvas id="observables" aria-label="Local observables"></canvas>
+		<canvas id="energy" aria-label="Reduced energy and minimum"></canvas>
+	</main>
+	<p id="status" role="status">Loading saved ground states…</p>
+	<noscript>Enable JavaScript to explore the saved ground states.</noscript>
+</body>
+</html>
