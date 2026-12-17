@@ -11,7 +11,7 @@
         status.textContent = "The phase diagram data is currently unavailable.";
         return;
     }
-    let active, target, busy = false;
+    let active, target, loadingTimer, scheduled = false;
 
     function nearest(axis, value) {
         let lo = 0, hi = axis.length - 1;
@@ -32,28 +32,31 @@
         status.hidden = true;
     }
 
-    // Keep only the latest target while loading a new area of the map.
+    // Sample the pointer once per frame. A slow tile must never block a
+    // subsequent selection that's already in memory.
     async function update() {
+        scheduled = false;
         const point = target;
-        const timer = setTimeout(() => {
+        loadingTimer ??= setTimeout(() => {
             status.textContent = "Loading saved grid point…";
             status.hidden = false;
         }, 160);
         try {
             const cell = await phaseData.read(point.row, point.col);
-            if (point !== target) return;
+            if (point !== target || !cell) return;
             active = cell;
             show(cell);
         } catch (error) {
-            console.error(error);
             if (point !== target) return;
+            console.error(error);
             status.textContent = "Could not load this grid point. Select it again to retry.";
             status.hidden = false;
             target = undefined;
         } finally {
-            clearTimeout(timer);
-            if (target && point !== target) requestAnimationFrame(update);
-            else busy = false;
+            if (point === target || !target) {
+                clearTimeout(loadingTimer);
+                loadingTimer = undefined;
+            }
         }
     }
 
@@ -62,8 +65,8 @@
         col = Math.max(0, Math.min(phaseGrid.x.length-1, col));
         if (row === target?.row && col === target?.col) return;
         target = { row, col };
-        if (!busy) {
-            busy = true;
+        if (!scheduled) {
+            scheduled = true;
             requestAnimationFrame(update);
         }
     }
